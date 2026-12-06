@@ -6,6 +6,7 @@ title: nemotron週次まとめ一覧
 # nemotron週次まとめ一覧（nemotron-3.5-lightning:30b-mlx）
 
 <ul class="article-list">
+  <li><a href="{{ site.baseurl }}/articles/nemotron_weekly/2026-1206">11/29〜12/6</a><span class="date">2026-12-06</span></li>
   <li><a href="{{ site.baseurl }}/articles/nemotron_weekly/2026-1129">11/22〜11/29</a><span class="date">2026-11-29</span></li>
   <li><a href="{{ site.baseurl }}/articles/nemotron_weekly/2026-1122">11/15〜11/22</a><span class="date">2026-11-22</span></li>
   <li><a href="{{ site.baseurl }}/articles/nemotron_weekly/2026-1115">11/8〜11/15</a><span class="date">2026-11-15</span></li>
