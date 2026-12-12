@@ -72,6 +72,7 @@ weather_digest/
 
 ### 週次まとめ（Ollama / qwen）
 
+- [12/6〜12/13](./articles/weekly/2026-1213.md)
 - [11/29〜12/6](./articles/weekly/2026-1206.md)
 - [11/22〜11/29](./articles/weekly/2026-1129.md)
 - [11/15〜11/22](./articles/weekly/2026-1122.md)
@@ -154,6 +155,7 @@ weather_digest/
 
 ### 月次まとめ
 
+- [2026年12月](./articles/monthly/2026-12.md)
 - [2026年12月](./articles/monthly/2026-12.md)
 - [2026年11月](./articles/monthly/2026-11.md)
 - [2026年11月](./articles/monthly/2026-11.md)
