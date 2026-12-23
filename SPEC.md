@@ -261,7 +261,7 @@ launchd（毎週日曜 12:00）
        └─ Ollama記事が揃っていれば generate_compare.py を呼び出し
             ↓
           generate_compare.py
-            ├─ Claude Sonnet（claude-sonnet-4-6）が両記事を評価
+            ├─ Claude Sonnet（CLIエイリアス `sonnet`）が両記事を評価
             ├─ articles/compare/YYYY-MMDD.md を生成（Sonnet評価セクション付き）
             ├─ articles/compare/index.md を更新
             ├─ index.md をトップ比較ページとして書き換え

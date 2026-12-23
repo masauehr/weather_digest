@@ -155,7 +155,7 @@ articles/<weekly_dir>/YYYY-MMDD.md が存在するものを収集
   ├─ qwen または haiku が欠けている → スキップ
   └─ qwen と haiku が揃っている     →
         ↓
-      Claude Sonnet（claude-sonnet-4-6）が揃っている記事（2〜5本）を読んで評価を生成
+      Claude Sonnet（CLIエイリアス `sonnet`）が揃っている記事（2〜5本）を読んで評価を生成
         ↓
       articles/compare/YYYY-MMDD.md を作成（N枚のパネル + Sonnet評価セクション）
       articles/compare/index.md を更新
@@ -304,7 +304,7 @@ tail -f ~/projects/weather_digest/weather_digest_haiku.log     # Haiku
 | 週次・月次記事生成（10:30） | `nemotron-3.5-lightning:30b-mlx` | Ollama ローカルLLM |
 | 週次・月次記事生成（11:00） | `qwen3.8:27b-mlx` | Ollama ローカルLLM |
 | 週次・月次記事生成（12:00） | `claude-haiku-5-5`（Claude Haiku 5.5・2026-12-23〜。それ以前は 4.5） | Claude Code CLI（Pro/Maxサブスクリプション）|
-| 比較ページ評価 | `sonnet`（Claude Sonnet 4.6） | Claude Code CLI（Pro/Maxサブスクリプション）|
+| 比較ページ評価 | `sonnet`（CLIエイリアス＝最新Sonnet） | Claude Code CLI（Pro/Maxサブスクリプション）|
 
 Ollama モデルの変更（一時的）: 各 run スクリプトは `OLLAMA_MODEL` 環境変数でモデルを上書きできる。
 
@@ -498,3 +498,6 @@ python3 ~/projects/weather_digest/scripts/generate_compare.py \
 ### Claude Code を 2.1.357 に更新（2026-12-23）
 - `claude update` で 2.1.282 → 2.1.357。`claude-haiku-5-5` の「未認識モデル」警告（stderr）と200k想定が解消。
 - CLI エイリアス `haiku` が **Haiku 5.5 に解決される**ようになった（旧版は 4.5）。`agent_orchestrator` の CLI 経由 Haiku（`name = "haiku"`）も同様に 5.5 になる。API版の非常用（`claude-haiku-4-5-20251001`）は固定のまま。
+
+### Sonnet の指定をエイリアスに統一（2026-12-23）
+- 比較評価の Sonnet は実際の呼び出しがすでに CLI エイリアス `sonnet` だった。表示用の `SONNET_MODEL` が古い `claude-sonnet-4-6` のままだったため `sonnet` に統一（Claude Code 2.1.357 では `claude-sonnet-5-6` に解決される）。過去の評価ページの表記は当時のまま。

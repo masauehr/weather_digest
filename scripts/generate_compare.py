@@ -34,7 +34,7 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 JST = timezone(timedelta(hours=9))
-SONNET_MODEL = "claude-sonnet-4-6"
+SONNET_MODEL = "sonnet"  # 2026-12-23: Claude Code CLI のエイリアス（常に最新のSonnetに解決される）
 CLAUDE_BIN = str(Path.home() / ".local" / "bin" / "claude")
 
 # Sonnet 採点の評価軸（下の評価観点と対応させる）
