@@ -28,6 +28,9 @@
       --nemotron-bg: #e0f2f1;
       --nemotron-border: #26a69a;
       --nemotron-header: #00695c;
+      --muse-bg: #fce4ec;
+      --muse-border: #ec407a;
+      --muse-header: #ad1457;
       --qwen38-bg: #e8eaf6;
       --qwen38-border: #5c6bc0;
       --qwen38-header: #283593;
@@ -111,6 +114,7 @@
     .badge.haiku    { background: var(--haiku-bg);    color: var(--haiku-header);    border: 1px solid var(--haiku-border); }
     .badge.ornith   { background: var(--ornith-bg);   color: var(--ornith-header);   border: 1px solid var(--ornith-border); }
     .badge.nemotron { background: var(--nemotron-bg); color: var(--nemotron-header); border: 1px solid var(--nemotron-border); }
+    .badge.muse     { background: var(--muse-bg);     color: var(--muse-header);     border: 1px solid var(--muse-border); }
     .badge.qwen38   { background: var(--qwen38-bg);   color: var(--qwen38-header);   border: 1px solid var(--qwen38-border); }
     .badge.sonnet   { background: var(--sonnet-bg);   color: var(--sonnet-header);   border: 1px solid var(--sonnet-border); }
 
@@ -132,6 +136,7 @@
     .compare-panel.haiku-panel    { border-color: var(--haiku-border); }
     .compare-panel.ornith-panel   { border-color: var(--ornith-border); }
     .compare-panel.nemotron-panel { border-color: var(--nemotron-border); }
+    .compare-panel.muse-panel     { border-color: var(--muse-border); }
     .compare-panel.qwen38-panel   { border-color: var(--qwen38-border); }
 
     .panel-header-bar {
@@ -146,6 +151,7 @@
     .haiku-panel    .panel-header-bar { background: var(--haiku-header);    color: white; }
     .ornith-panel   .panel-header-bar { background: var(--ornith-header);   color: white; }
     .nemotron-panel .panel-header-bar { background: var(--nemotron-header); color: white; }
+    .muse-panel     .panel-header-bar { background: var(--muse-header);     color: white; }
     .qwen38-panel   .panel-header-bar { background: var(--qwen38-header);   color: white; }
 
     .model-badge { font-size: 1rem; }
@@ -213,6 +219,7 @@
     /* 過去記事グリッド */
     .past-articles { margin-top: 2rem; }
     .past-articles h2 { font-size: 1.2rem; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+    .retired-engines { font-size: 0.82rem; color: #666; margin-top: 0.8rem; }
     .past-articles-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; }
     .past-col h3 { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
     .article-list { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
@@ -268,7 +275,7 @@
     <a href="{{ site.baseurl }}/">ホーム</a>
     <a href="{{ site.baseurl }}/articles/weekly/">qwen週次</a>
     <a href="{{ site.baseurl }}/articles/ornith_weekly/">ornith週次</a>
-    <a href="{{ site.baseurl }}/articles/nemotron_weekly/">nemotron週次</a>
+    <a href="{{ site.baseurl }}/articles/muse_weekly/">muse週次</a>
     <a href="{{ site.baseurl }}/articles/qwen38_weekly/">qwen3.8週次</a>
     <a href="{{ site.baseurl }}/articles/haiku_weekly/">Haiku週次</a>
     <a href="{{ site.baseurl }}/articles/compare/">モデル比較</a>
@@ -282,7 +289,7 @@
   <footer>
     <p>
       自動生成 by <a href="https://github.com/masauehr/weather_digest" target="_blank" rel="noopener">masauehr/weather_digest</a>
-      &nbsp;|&nbsp; qwen3.6:35b-mlx / ornith-1.5:35b / nemotron-3.5-lightning:30b-mlx / qwen3.8:27b-mlx / Claude Haiku &nbsp;|&nbsp; 評価: Claude Sonnet
+      &nbsp;|&nbsp; qwen3.6:35b-mlx / ornith-1.5:35b / muse-glimmer-1.5 / qwen3.8:27b-mlx / Claude Haiku &nbsp;|&nbsp; 評価: Claude Sonnet
     </p>
   </footer>
 </body>

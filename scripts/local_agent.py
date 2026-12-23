@@ -61,6 +61,12 @@ ENGINES = {
         "monthly_dir": "articles/qwen38_monthly",
         "primary": False,
     },
+    # 【2026-12-23 追加】muse-glimmer-1.5（Meta製30B）。nemotron と交代（nemotron は終了・手動再実行用に残置）
+    "muse": {
+        "weekly_dir": "articles/muse_weekly",
+        "monthly_dir": "articles/muse_monthly",
+        "primary": False,
+    },
 }
 
 # 実行中のエンジン設定（main() で --slug に応じて差し替える）
@@ -760,7 +766,7 @@ def main():
     parser.add_argument("--month",      required=True, help="例: 06")
     parser.add_argument("--model",      default=DEFAULT_MODEL, help="Ollama モデル名")
     parser.add_argument("--slug",       default="qwen", choices=sorted(ENGINES.keys()),
-                        help="比較エンジン識別子（qwen=既存 / ornith・nemotron・qwen38=追加ローカルLLM）")
+                        help="比較エンジン識別子（qwen=既存 / ornith・muse・qwen38=追加ローカルLLM、nemotronは終了）")
     args = parser.parse_args()
 
     global ENGINE

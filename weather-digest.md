@@ -482,3 +482,10 @@ python3 ~/projects/weather_digest/scripts/generate_compare.py \
 - `CLAUDE.md` は全履歴から `git filter-repo` で削除し強制 push した。
 - 実行スクリプト（`run_weather_*.sh`）と Python スクリプトの絶対パスは、ファイル位置からの相対解決に書き換えた。
 - launchd 登録手順の `cp scripts/com.user.*.plist ~/Library/LaunchAgents/` はシンボリックリンク経由でそのまま使える。
+
+## 比較用ローカルLLMを nemotron から muse-glimmer-1.5 へ交代（2026-12-23追記）
+
+- **交代の理由**: Sonnet 評価の「今週の順位」を集計できた9週で nemotron は最下位が3回と最も多く、平均順位も下位。ローカルLLM追加検証（コード生成・エージェント・ニュース作成）でも下位だった。
+- **新モデル**: `muse-glimmer-1.5`（Meta製30B・Apache 2.0）。`local_agent.py --slug muse`、日曜 10:30、保存先 `articles/muse_weekly/`（月次は `muse_monthly/`）。**Ollama v0.40.25 以上が必須**。
+- **launchd**: `com.user.weather_digest_nemotron` を停止して `~/Library/LaunchAgents/disabled/` へ退避、`com.user.weather_digest_muse`（plist は非公開リポジトリ `local_configs/weather_digest/scripts/`）を登録。`run_weather_nemotron.sh` は手動再実行用に残置。
+- **比較ページ**: `generate_compare.py` の ENGINES を nemotron → muse に変更。トップの「過去の記事」の下に、終了したモデル（nemotron）の過去記事へのリンクを `RETIRED_ENGINES` で表示。過去の比較ページ（静的）とレイアウトの nemotron CSS は残置。

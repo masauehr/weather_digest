@@ -7,10 +7,10 @@ generate_compare.py — 複数モデルの週次記事を並べた比較ペー�
 比較対象は ENGINES で定義する。現状:
   - qwen      : Ollama qwen3.6:35b-mlx            （日曜 08:00 / articles/weekly）
   - ornith    : Ollama ornith-1.5:35b             （日曜 09:30 / articles/ornith_weekly）
-  - nemotron  : Ollama nemotron-3.5-lightning:30b-mlx（日曜 10:30 / articles/nemotron_weekly）
+  - muse      : Ollama muse-glimmer-1.5（日曜 10:30 / articles/muse_weekly）【2026-12-23 nemotron と交代】
   - qwen38    : Ollama qwen3.8:27b-mlx            （日曜 11:00 / articles/qwen38_weekly）【2026-09-22追加】
   - haiku     : Claude Haiku（claude-haiku-4-5）   （日曜 12:00 / articles/haiku_weekly）
-最低条件は qwen と haiku の両記事が存在すること。ornith / nemotron / qwen38 は
+最低条件は qwen と haiku の両記事が存在すること。ornith / muse / qwen38 は
 その週の記事が存在するときだけパネルに追加される（欠けても生成は継続）。
 
 【2026-07-25 変更】
@@ -95,17 +95,17 @@ ENGINES = [
         "past_title": "🦉 ornith週次",
     },
     {
-        "slug": "nemotron",
-        "weekly_dir": "articles/nemotron_weekly",
-        "archive_index": "articles/nemotron_weekly/index.md",
-        "archive_href": "articles/nemotron_weekly/",
-        "display_name": "Ollama / nemotron",
-        "model_name": "nemotron-3.5-lightning:30b-mlx",
-        "emoji": "🌩️",
-        "badge_class": "nemotron",
-        "panel_class": "nemotron-panel",
+        "slug": "muse",
+        "weekly_dir": "articles/muse_weekly",
+        "archive_index": "articles/muse_weekly/index.md",
+        "archive_href": "articles/muse_weekly/",
+        "display_name": "Ollama / muse",
+        "model_name": "muse-glimmer-1.5",
+        "emoji": "🔮",
+        "badge_class": "muse",
+        "panel_class": "muse-panel",
         "schedule": "日曜 10:30",
-        "past_title": "🌩️ nemotron週次",
+        "past_title": "🔮 muse週次",
     },
     {
         "slug": "qwen38",
@@ -133,6 +133,12 @@ ENGINES = [
         "schedule": "日曜 12:00",
         "past_title": "⚡ Haiku週次",
     },
+]
+
+# 終了したエンジン（新しい週の比較には使わない。過去記事のアーカイブへのリンクだけ残す）
+# 【2026-12-23】nemotron-3.5-lightning は Sonnet 評価・ベンチとも最下位のため muse-glimmer-1.5 と交代
+RETIRED_ENGINES = [
+    {"title": "🌩️ nemotron週次（〜12/20）", "href": "articles/nemotron_weekly/"},
 ]
 
 # 比較ページ生成に最低限そろっている必要があるエンジン
@@ -396,6 +402,9 @@ def update_top_page(week_label: str, present: list, evaluation: str) -> None:
         '</div>'
     )
     past_cols_html = "\n\n".join(cols)
+    retired_html = " ／ ".join(
+        f'<a href="{baseurl}/{r["href"]}">{r["title"]}</a>' for r in RETIRED_ENGINES
+    )
 
     index_md = f"""---
 layout: compare
@@ -410,6 +419,7 @@ title: 気象ニュースダイジェスト
 {past_cols_html}
 
 </div>
+<p class="retired-engines">終了したモデルのアーカイブ: {retired_html}</p>
 </div>
 """
     (PROJECT_DIR / "index.md").write_text(index_md, encoding="utf-8")
