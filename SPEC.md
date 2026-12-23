@@ -252,7 +252,7 @@ launchd（毎週日曜 08:00）
 launchd（毎週日曜 12:00）
   └─ run_weather_haiku.sh
        ├─ 日付判定（第1日曜か否か）
-       ├─ haiku_agent.py（Claude Haiku / claude-haiku-4-5-20251001）を起動
+       ├─ haiku_agent.py（Claude Haiku / claude-haiku-5-5）を起動
        │    ├─ search_web() / fetch_url() で情報収集
        │    ├─ write_article() で articles/haiku_weekly/ に保存
        │    ├─ append_to_readme() / update_index() で更新

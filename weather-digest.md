@@ -68,7 +68,7 @@ GitHub URL: https://github.com/masauehr/weather_digest
 | `ornith` | ornith-1.5:35b | 09:30 | secondary | 触らない（`articles/ornith_weekly/index.md` のみ更新） |
 | `nemotron` | nemotron-3.5-lightning:30b-mlx | 10:30 | secondary | 触らない（`articles/nemotron_weekly/index.md` のみ更新） |
 | `qwen38` | qwen3.8:27b-mlx | 11:00 | secondary | 触らない（`articles/qwen38_weekly/index.md` のみ更新） |
-| `haiku` | claude-haiku-4-5 | 12:00 | primary | 更新する（従来どおり） |
+| `haiku` | claude-haiku-5-5 | 12:00 | primary | 更新する（従来どおり） |
 
 secondary エンジンは `run_weather_<slug>.sh` → `local_agent.py --slug <slug>` で動く。
 トップページ（`index.md`）は毎回 `generate_compare.py` が全置換するため、secondary は触らない。
@@ -303,7 +303,7 @@ tail -f ~/projects/weather_digest/weather_digest_haiku.log     # Haiku
 | 週次・月次記事生成（09:30） | `ornith-1.5:35b` | Ollama ローカルLLM |
 | 週次・月次記事生成（10:30） | `nemotron-3.5-lightning:30b-mlx` | Ollama ローカルLLM |
 | 週次・月次記事生成（11:00） | `qwen3.8:27b-mlx` | Ollama ローカルLLM |
-| 週次・月次記事生成（12:00） | `haiku`（Claude Haiku 4.5） | Claude Code CLI（Pro/Maxサブスクリプション）|
+| 週次・月次記事生成（12:00） | `claude-haiku-5-5`（Claude Haiku 5.5・2026-12-23〜。それ以前は 4.5） | Claude Code CLI（Pro/Maxサブスクリプション）|
 | 比較ページ評価 | `sonnet`（Claude Sonnet 4.6） | Claude Code CLI（Pro/Maxサブスクリプション）|
 
 Ollama モデルの変更（一時的）: 各 run スクリプトは `OLLAMA_MODEL` 環境変数でモデルを上書きできる。
@@ -489,3 +489,8 @@ python3 ~/projects/weather_digest/scripts/generate_compare.py \
 - **新モデル**: `muse-glimmer-1.5`（Meta製30B・Apache 2.0）。`local_agent.py --slug muse`、日曜 10:30、保存先 `articles/muse_weekly/`（月次は `muse_monthly/`）。**Ollama v0.40.25 以上が必須**。
 - **launchd**: `com.user.weather_digest_nemotron` を停止して `~/Library/LaunchAgents/disabled/` へ退避、`com.user.weather_digest_muse`（plist は非公開リポジトリ `local_configs/weather_digest/scripts/`）を登録。`run_weather_nemotron.sh` は手動再実行用に残置。
 - **比較ページ**: `generate_compare.py` の ENGINES を nemotron → muse に変更。トップの「過去の記事」の下に、終了したモデル（nemotron）の過去記事へのリンクを `RETIRED_ENGINES` で表示。過去の比較ページ（静的）とレイアウトの nemotron CSS は残置。
+
+## Haiku を claude-haiku-5-5 に変更（2026-12-23）
+- 実行スクリプトの `HAIKU_MODEL` 既定値・`haiku_agent.py` の `DEFAULT_MODEL` を `haiku`（Claude Code CLI のエイリアス＝Haiku 4.5 に解決）から `claude-haiku-5-5` に変更。比較ページ・採点プロンプト・記事先頭行の表記も 5.5 に更新。
+- 確認: `claude -p --model claude-haiku-5-5` が実際に `claude-haiku-5-5` で応答（サブスクのCLI経由で利用可）。ただし Claude Code 2.1.282 は未認識モデルの警告（stderr）を出し、コンテキスト200k想定になる。Claude Code の更新（最新 2.1.357）で解消する見込み（未実施）。
+- 注意: 比較ページの過去分・過去の採点（4.5）と文体・評価が変わる可能性。戻すときは `HAIKU_MODEL=haiku` を環境変数で指定。

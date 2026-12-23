@@ -9,7 +9,7 @@ generate_compare.py — 複数モデルの週次記事を並べた比較ペー�
   - ornith    : Ollama ornith-1.5:35b             （日曜 09:30 / articles/ornith_weekly）
   - muse      : Ollama muse-glimmer-1.5（日曜 10:30 / articles/muse_weekly）【2026-12-23 nemotron と交代】
   - qwen38    : Ollama qwen3.8:27b-mlx            （日曜 11:00 / articles/qwen38_weekly）【2026-09-22追加】
-  - haiku     : Claude Haiku（claude-haiku-4-5）   （日曜 12:00 / articles/haiku_weekly）
+  - haiku     : Claude Haiku（claude-haiku-5-5）   （日曜 12:00 / articles/haiku_weekly）
 最低条件は qwen と haiku の両記事が存在すること。ornith / muse / qwen38 は
 その週の記事が存在するときだけパネルに追加される（欠けても生成は継続）。
 
@@ -126,7 +126,7 @@ ENGINES = [
         "archive_index": "articles/haiku_weekly/index.md",
         "archive_href": "articles/haiku_weekly/",
         "display_name": "Claude Haiku",
-        "model_name": "claude-haiku-4-5",
+        "model_name": "claude-haiku-5-5",
         "emoji": "⚡",
         "badge_class": "haiku",
         "panel_class": "haiku-panel",
@@ -328,7 +328,7 @@ def evaluate_with_sonnet(week_label: str, present: list) -> str:
         try:
             scores = _parse_eval_scores(evaluation, EVAL_AXES)
             _record_eval("weather_digest", scores, label=week_label, wall_s=_wall_s,
-                         baseline_model="qwen3.6:35b-mlx", candidate_model="claude-haiku-4-5")
+                         baseline_model="qwen3.6:35b-mlx", candidate_model="claude-haiku-5-5")
             if "parse_error" in scores:
                 log(f"WARN: 採点スコア抽出失敗: {scores['parse_error']}")
             else:

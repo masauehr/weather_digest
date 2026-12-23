@@ -14,7 +14,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 LOG_FILE="${PROJECT_DIR}/weather_digest_haiku.log"
 PYTHON_BIN="/opt/anaconda3/bin/python3"
 CLAUDE_BIN="${HOME}/.local/bin/claude"
-HAIKU_MODEL="${HAIKU_MODEL:-haiku}"
+HAIKU_MODEL="${HAIKU_MODEL:-claude-haiku-5-5}"  # 2026-12-23: エイリアス haiku は 4.5 に解決されるため最新(5.5)を明示
 TODAY=$(TZ=Asia/Tokyo date +%Y-%m-%d)
 DAY_OF_MONTH=$(TZ=Asia/Tokyo date +%d)
 YEAR=$(TZ=Asia/Tokyo date +%Y)

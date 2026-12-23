@@ -213,7 +213,7 @@ weather_digest/
 | 09:30 | `ornith-1.5:35b` | Ollama ローカルLLM |
 | 10:30 | `muse-glimmer-1.5` | Ollama ローカルLLM |
 | 11:00 | `qwen3.8:27b-mlx` | Ollama ローカルLLM |
-| 12:00 | `claude-haiku-4-5` | Claude Code CLI（Pro/Maxサブスクリプション） |
+| 12:00 | `claude-haiku-5-5`（2026-12-23〜。それ以前は 4.5） | Claude Code CLI（Pro/Maxサブスクリプション） |
 | 比較評価 | `claude-sonnet-4-6` | Claude Code CLI（Pro/Maxサブスクリプション） |
 
 ### 手動実行

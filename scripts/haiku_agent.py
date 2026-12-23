@@ -35,7 +35,7 @@ from link_guard import BLOCK_DOMAINS, format_report, sanitize_links
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 JST = timezone(timedelta(hours=9))
-DEFAULT_MODEL = "haiku"
+DEFAULT_MODEL = "claude-haiku-5-5"  # 2026-12-23: 最新Haikuを明示（エイリアス haiku は 4.5）
 CLAUDE_BIN = str(Path.home() / ".local" / "bin" / "claude")
 
 JEKYLL_FRONT_MATTER = "---\nlayout: default\n---\n"
@@ -267,7 +267,7 @@ PROMPT_MONTHLY_TMPL = """\
    Write ツールで articles/haiku_monthly/{year}-{month}.md に保存する。
 
 # 記事フォーマット（必ず守ること）
-- ファイル先頭行: `**生成**: Claude Haiku（claude-haiku-4-5）| 対象期間: {year}年{month_int}月`
+- ファイル先頭行: `**生成**: Claude Haiku（claude-haiku-5-5）| 対象期間: {year}年{month_int}月`
 - タイトル行: `# 気象ニュースダイジェスト（{year}年{month_int}月）`
 - 最低 5 トピック以上収録（気象庁情報を必ず 2 件以上含める）
 - Ollama 月次記事と重複するトピックは必ず含め、Haiku 独自の視点・補足情報も追加する
