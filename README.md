@@ -122,6 +122,7 @@ weather_digest/
 
 ### Haiku週次まとめ（Claude Haiku）
 
+- [12/20〜12/27](./articles/haiku_weekly/2026-1227.md)
 - [12/13〜12/20](./articles/haiku_weekly/2026-1220.md)
 - [12/6〜12/13](./articles/haiku_weekly/2026-1213.md)
 - [11/29〜12/6](./articles/haiku_weekly/2026-1206.md)
