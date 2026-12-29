@@ -506,3 +506,13 @@ python3 ~/projects/weather_digest/scripts/generate_compare.py \
 - 症状: `-muse` のジョブが定期実行で `500 Server Error`（`/api/chat`）になり失敗（12/25〜27）。
 - 原因: ツール結果にツール名がなかった。サーバーログ `/opt/homebrew/var/log/ollama.log` に `glimmer: tool message has no name or call ID`。
 - 対処: `scripts/local_agent.py` のツール結果に `"tool_name": name` を追加。ツールを使うローカルモデルを足すときは、この形で返す。
+
+## LLM-jp-4.2 8B の本番入力での試行（2026-12-30）
+Ollama に載らない国産モデル LLM-jp-4.2 8B（Q4_K_M・公式 GGUF）を、weather_digest の本番パイプライン（検索＋気象庁ページ取得＋記事保存のエージェント）で試した。llama-server（`-c 65536 --jinja`）＋変換サーバー `local_agent/code_gen_bench/muse_bench_2026-12/ollama_shim.py`（Ollama 形式→OpenAI 互換）経由。手順の一般化は `local_agent/HF_MODEL_TEST.md`。
+- **追加した仕組み（既定の動作は変えない）**: 環境変数 `OLLAMA_BASE`（`local_agent.py` の接続先。既定 `http://localhost:11434`）と `LOCAL_AGENT_NO_PUSH=1`（`git_commit_push` を実行せず記事生成だけで終える。試行用）。`scripts/local_agent.py` の `ENGINES` に `llmjp`（LLM-jp 用）と `musetest`（同日比較用の muse）を追加。実行は `scripts/run_weather_llmjp.sh`（`OLLAMA_BASE` の既定は変換サーバー `http://127.0.0.1:11500`）。
+- **結果（同じ日の検索入力で muse-glimmer-1.5 と比較）**:
+  - LLM-jp: 生成できた（約1分15秒・6トピック）。muse: 生成できた（約4分20秒・7トピック）。
+- **Haiku の比較**: muse が優位（muse 3点・LLM-jp 2点）。LLM-jp は検索結果の残骸表記（「search results」）が本文に残り、夏の台風6号・10号・18号と7〜9月の3か月予報を今週の話題として書き、気象庁の AI 導入などを出典なしで断定した。
+- **所見**: LLM-jp は速いが、ツール呼び出しの手順を守れない（経済は記事をチャットに書いただけで保存ツールを呼ばず失敗）。出典のない断定、古い検索結果（夏の台風・7〜9月予報）を今週の話題として扱う、固有名詞の取り違え（Anthropic と DeepMind の混同）が目立った。**本番へ入れる根拠はなく、muse を維持**。
+- 参考: 12/25〜27 の muse 定期実行の 500 エラーは、上記「ツール結果に tool_name が無かった」修正済みの件。同じ条件で 12/30 に muse が3本とも完走した（修正の確認）。
+- 試行で生成した記事（`articles/llmjp_weekly/・articles/musetest_weekly/`）は未コミットの検証用。定期実行（launchd）は登録していない。
