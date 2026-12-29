@@ -501,3 +501,8 @@ python3 ~/projects/weather_digest/scripts/generate_compare.py \
 
 ### Sonnet の指定をエイリアスに統一（2026-12-23）
 - 比較評価の Sonnet は実際の呼び出しがすでに CLI エイリアス `sonnet` だった。表示用の `SONNET_MODEL` が古い `claude-sonnet-4-6` のままだったため `sonnet` に統一（Claude Code 2.1.357 では `claude-sonnet-5-6` に解決される）。過去の評価ページの表記は当時のまま。
+
+## muse-glimmer-1.5 の 500 エラー修正（2026-12-29）
+- 症状: `-muse` のジョブが定期実行で `500 Server Error`（`/api/chat`）になり失敗（12/25〜27）。
+- 原因: ツール結果にツール名がなかった。サーバーログ `/opt/homebrew/var/log/ollama.log` に `glimmer: tool message has no name or call ID`。
+- 対処: `scripts/local_agent.py` のツール結果に `"tool_name": name` を追加。ツールを使うローカルモデルを足すときは、この形で返す。
